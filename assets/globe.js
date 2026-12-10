@@ -40,6 +40,12 @@ class CelestialGlobe {
     this.visible = true;
     this.lastFrame = 0;
     this.pulsePhase = 0;
+    this.palette = {
+      sky0: "#162433", sky1: "#0d1620", sky2: "#070c12",
+      intlRgb: "205, 138, 68", domRgb: "132, 174, 212",
+      visSatFill: "rgba(74, 152, 132, 0.24)", visSatStroke: "rgba(126, 194, 176, 0.50)",
+      mapVis: "#2a6456", mapOcean0: "#203347", mapOcean1: "#101c29",
+    };
 
     if (this.gl) this.initWebGL();
     this.paint = this.paint.bind(this);
@@ -50,6 +56,38 @@ class CelestialGlobe {
   schedule() {
     if (this.visible && !this.request) {
       this.request = requestAnimationFrame(this.paint);
+    }
+  }
+
+  setPalette(pal) {
+    if (!pal) return;
+    this.palette = { ...this.palette, ...pal };
+    if (this.width && this.height) this.drawSky();
+    this.schedule();
+  }
+
+  drawSky() {
+    const p = this.palette;
+    const ctx = this.sky.getContext("2d");
+    ctx.setTransform(this.sky.width / this.width, 0, 0, this.sky.height / this.height, 0, 0);
+    const space = ctx.createRadialGradient(
+      this.width * 0.5, this.height * 0.46, 0,
+      this.width * 0.5, this.height * 0.46, Math.max(this.width, this.height) * 0.62
+    );
+    space.addColorStop(0, p.sky0);
+    space.addColorStop(0.6, p.sky1);
+    space.addColorStop(1, p.sky2);
+    ctx.fillStyle = space;
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    let seed = 561;
+    const rnd = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+    const count = Math.min(Math.round((this.width * this.height) / 1350), 480);
+    for (let i = 0; i < count; i++) {
+      ctx.beginPath();
+      ctx.arc(rnd() * this.width, rnd() * this.height, rnd() * 0.82 + 0.16, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(209,231,255,${rnd() * 0.48 + 0.08})`;
+      ctx.fill();
     }
   }
 
@@ -68,28 +106,7 @@ class CelestialGlobe {
     this.earth.width = Math.round(this.width * this.earthDpr);
     this.earth.height = Math.round(this.height * this.earthDpr);
 
-    // Awayward-matched quiet navy starfield
-    const ctx = this.sky.getContext("2d");
-    ctx.setTransform(this.sky.width / this.width, 0, 0, this.sky.height / this.height, 0, 0);
-    const space = ctx.createRadialGradient(
-      this.width * 0.5, this.height * 0.46, 0,
-      this.width * 0.5, this.height * 0.46, Math.max(this.width, this.height) * 0.62
-    );
-    space.addColorStop(0, "#0f223f");
-    space.addColorStop(0.6, "#081324");
-    space.addColorStop(1, "#040811");
-    ctx.fillStyle = space;
-    ctx.fillRect(0, 0, this.width, this.height);
-
-    let seed = 561;
-    const rnd = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
-    const count = Math.min(Math.round((this.width * this.height) / 1350), 480);
-    for (let i = 0; i < count; i++) {
-      ctx.beginPath();
-      ctx.arc(rnd() * this.width, rnd() * this.height, rnd() * 0.82 + 0.16, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(209,231,255,${rnd() * 0.48 + 0.08})`;
-      ctx.fill();
-    }
+    this.drawSky();
     this.schedule();
   }
 
@@ -327,8 +344,8 @@ class CelestialGlobe {
         center[0] - radius * 0.27, center[1] - radius * 0.37, radius * 0.08,
         center[0], center[1], radius
       );
-      water.addColorStop(0, "#1c3252");
-      water.addColorStop(1, "#0c1b30");
+      water.addColorStop(0, this.palette.mapOcean0);
+      water.addColorStop(1, this.palette.mapOcean1);
       ctx.beginPath();
       ctx.arc(center[0], center[1], radius, 0, Math.PI * 2);
       ctx.fillStyle = water;
@@ -374,13 +391,13 @@ class CelestialGlobe {
             ? "rgba(224, 178, 99, 0.56)"
             : isNew
             ? "rgba(217, 110, 70, 0.38)"
-            : "rgba(96, 172, 148, 0.24)";
+            : this.palette.visSatFill;
           ctx.fill();
           ctx.strokeStyle = isSel
             ? "#f2cf88"
             : isNew
             ? "rgba(235, 142, 102, 0.85)"
-            : "rgba(136, 206, 184, 0.52)";
+            : this.palette.visSatStroke;
           ctx.lineWidth = isSel ? 1.4 : 0.65;
           ctx.stroke();
         } else {
@@ -389,7 +406,7 @@ class CelestialGlobe {
             : isNew
             ? "#c45835"
             : isVis
-            ? "#2f6b5c"
+            ? this.palette.mapVis
             : "#162336";
           ctx.fill();
           ctx.strokeStyle = isSel
@@ -480,11 +497,11 @@ class CelestialGlobe {
           ctx.lineWidth = isHL ? 2.8 : 2.2;
         } else if (arc.intl) {
           ctx.setLineDash([]);
-          ctx.strokeStyle = `rgba(196, 107, 70, ${baseAlpha})`;
+          ctx.strokeStyle = `rgba(${this.palette.intlRgb}, ${baseAlpha})`;
           ctx.lineWidth = Math.min(2.2, 0.8 + Math.log2(arc.count + 1) * 0.36);
         } else {
           ctx.setLineDash([]);
-          ctx.strokeStyle = `rgba(140, 178, 219, ${baseAlpha * 0.88})`;
+          ctx.strokeStyle = `rgba(${this.palette.domRgb}, ${baseAlpha * 0.9})`;
           ctx.lineWidth = Math.min(2.1, 0.8 + Math.log2(arc.count + 1) * 0.34);
         }
         ctx.stroke();

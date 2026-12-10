@@ -6,11 +6,13 @@
   <title>Awayward Travel Atlas</title>
   <meta name="description" content="Awayward Travel Atlas: 486 flights, 734,067 miles, 132 visited countries, 69 to visit, and 11 years of nights away." />
   <meta property="og:title" content="Awayward Travel Atlas" />
-  <meta property="og:description" content="486 flights, 734,067 miles, 132 countries, and 988 nights away (2005--2026)." />
+  <meta property="og:description" content="486 flights, 734,067 miles, 132 countries, and 988 nights away." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#f5f1e8" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c3554' stroke='%23e8dfd0' stroke-width='2'/%3E%3Cpath d='M10 38 Q30 14 54 26' fill='none' stroke='%23c45835' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/styles.css?v=4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23162433' stroke='%23265c8a' stroke-width='2'/%3E%3Cpath d='M6 16h20M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24' fill='none' stroke='%2384aed4' stroke-width='1.4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +22,6 @@
   </header>
 
   <main class="wrap">
-    <!-- 3D Globe -->
     <section aria-label="Interactive 3D Globe">
       <div class="globe-frame">
         <div id="globeStage" class="globe-stage">
@@ -32,17 +33,16 @@
             <div class="hud-group" role="group" aria-label="Globe View">
               <button id="btnSat" class="pill-btn active" type="button">Satellite</button>
               <button id="btnMap" class="pill-btn" type="button">Map</button>
-              <button id="btnSpin" class="pill-btn active" type="button">Pause</button>
             </div>
             <div class="hud-group" role="group" aria-label="Layers">
               <button id="btnLayerArcs" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#d96e46"></i>Flights
+                <i class="pill-dot" style="background:#f0a96c"></i>Flights
               </button>
               <button id="btnLayerCountries" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#7db8a6"></i>Countries
+                <i class="pill-dot" style="background:#7cd9c4"></i>Countries
               </button>
               <button id="btnLayerHomes" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#e0b263"></i>Homes
+                <i class="pill-dot" style="background:#f2cf88"></i>Homes
               </button>
             </div>
           </div>
@@ -72,9 +72,12 @@
           <div id="playTicker" class="play-ticker"></div>
 
           <div class="zoom-dock">
-            <button id="btnZoomIn" class="icon-btn" type="button" aria-label="Zoom In">+</button>
-            <button id="btnZoomOut" class="icon-btn" type="button" aria-label="Zoom Out">&minus;</button>
-            <button id="btnZoomReset" class="icon-btn" type="button" aria-label="Reset View">&#8634;</button>
+            <button id="btnSpin" class="icon-btn spin-btn active" type="button" aria-label="Pause globe spin" title="Pause spin">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="0.8"/><rect x="8.3" y="2" width="3.2" height="10" rx="0.8"/></svg>
+            </button>
+            <button id="btnZoomIn" class="icon-btn" type="button" aria-label="Zoom In" title="Zoom in">+</button>
+            <button id="btnZoomOut" class="icon-btn" type="button" aria-label="Zoom Out" title="Zoom out">&minus;</button>
+            <button id="btnZoomReset" class="icon-btn" type="button" aria-label="Reset View" title="Reset view">&#8634;</button>
           </div>
 
           <div id="globeTooltip" class="globe-tooltip"></div>
@@ -93,7 +96,6 @@
       <div id="kpiStrip" class="kpi-strip"></div>
     </section>
 
-    <!-- Over Time -->
     <section class="section" id="timelineSection">
       <div class="section-head">
         <h2 class="section-title">Over Time</h2>
@@ -123,7 +125,6 @@
       </div>
     </section>
 
-    <!-- Every Night -->
     <section class="section" id="heatmapSection">
       <div class="section-head">
         <h2 class="section-title">Every Night</h2>
@@ -139,54 +140,49 @@
           <div id="hmGrid" class="heatmap-months"></div>
         </div>
         <div class="hm-legend">
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#e4ded1;border:1px solid #cfc8b9"></i>Home</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#c45835"></i>Away</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#c88d36"></i>Between Homes</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#3c658f"></i>Red-Eye</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:rgba(196,88,53,0.48)"></i>Estimated</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#c45835,#c45835 3px,#8c371c 3px,#8c371c 6px)"></i>Booked</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:var(--home-cell);border:1px solid var(--border)"></i>Home</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:var(--accent-signal)"></i>Away</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:var(--accent-warm)"></i>Between Homes</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:var(--accent-primary)"></i>Red-Eye</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:var(--accent-signal);opacity:0.48"></i>Estimated</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:repeating-linear-gradient(-45deg,var(--accent-signal),var(--accent-signal) 3px,var(--card-soft) 3px,var(--card-soft) 6px)"></i>Booked</span>
         </div>
       </div>
     </section>
 
-    <!-- Scrollable Breakdown -->
-    <section class="section" id="analyticsSection">
+    <section class="section" id="breakdownSection">
       <div class="section-head">
         <h2 class="section-title">Breakdown</h2>
       </div>
+
       <div class="two-col">
         <div class="panel">
           <div class="panel-bar-head">
-            <div class="seg-tabs">
-              <button class="seg-tab active" data-barmode="dests" type="button">Destinations</button>
-              <button class="seg-tab" data-barmode="airports" type="button">Airports</button>
-              <button class="seg-tab" data-barmode="routes" type="button">Corridors</button>
+            <div class="seg-tabs" role="tablist">
+              <button class="seg-tab active" data-barmode="dests" type="button">Top Destinations</button>
+              <button class="seg-tab" data-barmode="airports" type="button">Top Airports</button>
+              <button class="seg-tab" data-barmode="routes" type="button">Busiest Corridors</button>
             </div>
-            <span id="barCount" class="count-pill"></span>
+            <span id="barCountLabel" class="count-pill"></span>
           </div>
-          <div class="scroll-list">
-            <div id="barList" class="bar-list"></div>
-          </div>
+          <div id="barList" class="bar-list scroll-list"></div>
         </div>
 
         <div class="panel">
           <div class="panel-bar-head">
-            <span class="homes-title">Longest Flights</span>
-            <span id="longestCount" class="count-pill"></span>
+            <div class="homes-title">Longest Flights</div>
+            <span id="routeCountLabel" class="count-pill"></span>
           </div>
-          <div class="scroll-list" style="max-height:310px;">
-            <div id="longestList" class="route-list"></div>
-          </div>
+          <div id="longestList" class="route-list scroll-list"></div>
           <div id="milestonesRow" class="milestones-row"></div>
         </div>
       </div>
     </section>
 
-    <!-- World Footprint -->
-    <section class="section" id="countriesSection">
+    <section class="section" id="atlasSection">
       <div class="section-head">
         <h2 class="section-title">World Footprint</h2>
-        <span id="countryCountBadge" class="count-pill">201 of 201</span>
+        <span id="countryCountLabel" class="count-pill"></span>
       </div>
 
       <div class="panel">
@@ -197,14 +193,14 @@
             <button class="seg-tab" data-vfilter="unvisited" type="button">To Visit (69)</button>
           </div>
           <div class="atlas-filters">
-            <select id="levelFilter" class="filter-select" aria-label="Travel Level">
+            <select id="levelFilter" class="filter-select" aria-label="Filter by Travel Advisory Level">
               <option value="all">All Levels</option>
               <option value="1">Level 1 · Normal</option>
               <option value="2">Level 2 · Caution</option>
               <option value="3">Level 3 · Reconsider</option>
               <option value="4">Level 4 · Do Not Travel</option>
             </select>
-            <select id="regionFilter" class="filter-select" aria-label="Region">
+            <select id="regionFilter" class="filter-select" aria-label="Filter by Region">
               <option value="all">All Regions</option>
               <option value="Europe">Europe</option>
               <option value="Americas">Americas</option>
@@ -230,7 +226,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Flights &amp; residence log (2005--2026)</span>
+      <span>All-time flights &amp; residence log</span>
       <span>U.S. State Dept advisories · Blue Marble imagery</span>
     </div>
   </footer>
@@ -239,7 +235,7 @@
 
   <script src="assets/d3-array.js"></script>
   <script src="assets/d3-geo.js"></script>
-  <script src="assets/globe.js?v=4"></script>
-  <script src="assets/app.js?v=4"></script>
+  <script src="assets/globe.js?v=5"></script>
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>
