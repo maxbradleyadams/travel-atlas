@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -163,7 +163,7 @@
               <button class="seg-tab" data-barmode="airports" type="button">Top Airports</button>
               <button class="seg-tab" data-barmode="routes" type="button">Busiest Corridors</button>
             </div>
-            <span id="barCountLabel" class="count-pill"></span>
+            <span id="barCount" class="count-pill"></span>
           </div>
           <div id="barList" class="bar-list scroll-list"></div>
         </div>
@@ -171,7 +171,7 @@
         <div class="panel">
           <div class="panel-bar-head">
             <div class="homes-title">Longest Flights</div>
-            <span id="routeCountLabel" class="count-pill"></span>
+            <span id="longestCount" class="count-pill"></span>
           </div>
           <div id="longestList" class="route-list scroll-list"></div>
           <div id="milestonesRow" class="milestones-row"></div>
@@ -182,7 +182,7 @@
     <section class="section" id="atlasSection">
       <div class="section-head">
         <h2 class="section-title">World Footprint</h2>
-        <span id="countryCountLabel" class="count-pill"></span>
+        <span id="countryCountBadge" class="count-pill"></span>
       </div>
 
       <div class="panel">
@@ -235,7 +235,7 @@
 
   <script src="assets/d3-array.js"></script>
   <script src="assets/d3-geo.js"></script>
-  <script src="assets/globe.js?v=5"></script>
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/globe.js?v=6"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>
