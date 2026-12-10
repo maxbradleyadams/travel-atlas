@@ -371,31 +371,31 @@ class CelestialGlobe {
         this.path(feat);
         if (isSat) {
           ctx.fillStyle = isSel
-            ? "rgba(207, 160, 94, 0.52)"
+            ? "rgba(224, 178, 99, 0.56)"
             : isNew
-            ? "rgba(196, 107, 70, 0.34)"
-            : "rgba(122, 166, 212, 0.22)";
+            ? "rgba(217, 110, 70, 0.38)"
+            : "rgba(96, 172, 148, 0.24)";
           ctx.fill();
           ctx.strokeStyle = isSel
-            ? "#e8c284"
+            ? "#f2cf88"
             : isNew
-            ? "rgba(222, 140, 104, 0.78)"
-            : "rgba(166, 198, 232, 0.48)";
+            ? "rgba(235, 142, 102, 0.85)"
+            : "rgba(136, 206, 184, 0.52)";
           ctx.lineWidth = isSel ? 1.4 : 0.65;
           ctx.stroke();
         } else {
           ctx.fillStyle = isSel
-            ? "#cfa05e"
+            ? "#d9a24c"
             : isNew
-            ? "#9e5437"
+            ? "#c45835"
             : isVis
-            ? "#2d4c73"
-            : "#152132";
+            ? "#2f6b5c"
+            : "#162336";
           ctx.fill();
           ctx.strokeStyle = isSel
-            ? "#f6e4c4"
+            ? "#faeccd"
             : isVis
-            ? "rgba(164, 194, 226, 0.42)"
+            ? "rgba(154, 214, 196, 0.45)"
             : "rgba(96, 118, 148, 0.24)";
           ctx.lineWidth = isSel ? 1.3 : 0.55;
           ctx.stroke();
@@ -528,8 +528,8 @@ class CelestialGlobe {
         if (!xy) continue;
 
         ctx.beginPath();
-        ctx.arc(xy[0], xy[1], 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#a8c7ea";
+        ctx.arc(xy[0], xy[1], 4.4, 0, Math.PI * 2);
+        ctx.fillStyle = "#e0b263";
         ctx.fill();
         ctx.strokeStyle = "#080f1c";
         ctx.lineWidth = 1.6;

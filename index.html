@@ -8,15 +8,15 @@
   <meta property="og:title" content="Max Adams -- Travel Atlas" />
   <meta property="og:description" content="486 flights, 734,067 miles, 132 countries, and 988 nights away (2005--2026)." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#080f1c" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23101a2b' stroke='%238cb2db' stroke-width='2'/%3E%3Cpath d='M10 38 Q30 14 54 26' fill='none' stroke='%23c46b46' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#f5f1e8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c3554' stroke='%23e8dfd0' stroke-width='2'/%3E%3Cpath d='M10 38 Q30 14 54 26' fill='none' stroke='%23c45835' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <h1 class="site-title">Max Adams · Travel Atlas</h1>
-      <div class="site-meta">486 Flights · 734,067 Miles · 132 Countries · 2005--2026</div>
+      <span class="site-span">2005--2026</span>
     </div>
   </header>
 
@@ -37,13 +37,13 @@
             </div>
             <div class="hud-group" role="group" aria-label="Layers">
               <button id="btnLayerArcs" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#c46b46"></i>Flights
+                <i class="pill-dot" style="background:#d96e46"></i>Flights
               </button>
               <button id="btnLayerCountries" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#8cb2db"></i>Countries
+                <i class="pill-dot" style="background:#7db8a6"></i>Countries
               </button>
               <button id="btnLayerHomes" class="pill-btn active" type="button">
-                <i class="pill-dot" style="background:#cfa05e"></i>Homes
+                <i class="pill-dot" style="background:#e0b263"></i>Homes
               </button>
             </div>
           </div>
@@ -70,10 +70,7 @@
             <div id="inspChips" class="inspector-chips"></div>
           </aside>
 
-          <div class="globe-status-pill">
-            <div id="globeStatusTitle" class="globe-status-title">All Time (2005--2026)</div>
-            <div id="globeStatusSub" class="globe-status-sub"></div>
-          </div>
+          <div id="playTicker" class="play-ticker"></div>
 
           <div class="zoom-dock">
             <button id="btnZoomIn" class="icon-btn" type="button" aria-label="Zoom In">+</button>
@@ -143,12 +140,12 @@
           <div id="hmGrid" class="heatmap-months"></div>
         </div>
         <div class="hm-legend">
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#162338"></i>Home</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#c46b46"></i>Away</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#cfa05e"></i>Between Homes</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:#6b96c2"></i>Red-Eye</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:rgba(196,107,70,0.52)"></i>Estimated</span>
-          <span class="legend-swatch"><i class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#c46b46,#c46b46 3px,#7a3e25 3px,#7a3e25 6px)"></i>Booked</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:#e4ded1;border:1px solid #cfc8b9"></i>Home</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:#c45835"></i>Away</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:#c88d36"></i>Between Homes</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:#3c658f"></i>Red-Eye</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:rgba(196,88,53,0.48)"></i>Estimated</span>
+          <span class="legend-swatch"><i class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#c45835,#c45835 3px,#8c371c 3px,#8c371c 6px)"></i>Booked</span>
         </div>
       </div>
     </section>
@@ -162,9 +159,9 @@
         <div class="panel">
           <div class="panel-bar-head">
             <div class="seg-tabs">
-              <button class="seg-tab active" data-barmode="dests" type="button">Top Destinations</button>
-              <button class="seg-tab" data-barmode="airports" type="button">Top Airports</button>
-              <button class="seg-tab" data-barmode="routes" type="button">Busiest Corridors</button>
+              <button class="seg-tab active" data-barmode="dests" type="button">Destinations</button>
+              <button class="seg-tab" data-barmode="airports" type="button">Airports</button>
+              <button class="seg-tab" data-barmode="routes" type="button">Corridors</button>
             </div>
             <span id="barCount" class="count-pill"></span>
           </div>
@@ -186,7 +183,7 @@
       </div>
     </section>
 
-    <!-- World Footprint (Visited + To Visit + Advisories) -->
+    <!-- World Footprint -->
     <section class="section" id="countriesSection">
       <div class="section-head">
         <h2 class="section-title">World Footprint</h2>
@@ -221,12 +218,12 @@
         </div>
         <div id="countryGrid" class="country-grid"></div>
         <div class="adv-legend">
-          <span>U.S. State Dept Travel Advisories:</span>
-          <span><strong style="color:var(--adv-1)">L1</strong> Normal</span>
-          <span><strong style="color:var(--adv-2)">L2</strong> Increased Caution</span>
-          <span><strong style="color:var(--adv-3)">L3</strong> Reconsider</span>
-          <span><strong style="color:var(--adv-4)">L4</strong> Do Not Travel</span>
-          <span>Dashed border = To Visit</span>
+          <span>U.S. State Dept Advisories:</span>
+          <span><strong style="color:var(--adv-1-fg)">L1</strong> Normal</span>
+          <span><strong style="color:var(--adv-2-fg)">L2</strong> Caution</span>
+          <span><strong style="color:var(--adv-3-fg)">L3</strong> Reconsider</span>
+          <span><strong style="color:var(--adv-4-fg)">L4</strong> Do Not Travel</span>
+          <span>Dashed = To Visit</span>
         </div>
       </div>
     </section>
@@ -234,7 +231,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>2005--2026 flights &amp; 2016--2026 residence log</span>
+      <span>Flights &amp; residence log (2005--2026)</span>
       <span>U.S. State Dept advisories · Blue Marble imagery</span>
     </div>
   </footer>

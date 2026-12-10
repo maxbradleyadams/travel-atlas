@@ -320,9 +320,9 @@
       nightsVal = fmt(t.awayNights11y);
       nightsSub = `${t.pctAway11y}% of 2016--2026`;
       countriesVal = String(t.countries);
-      countriesSub = `${t.unvisited} to visit · 50 states`;
+      countriesSub = `${t.unvisited} to visit`;
       airportsVal = String(t.airports);
-      airportsSub = "SFO (131) · SLC (104)";
+      airportsSub = "Across 6 continents";
       homesVal = "6 Cities";
       homesSub = "UT, SF, Stanford, LON, BOS, NYC";
     } else if (selectedYear === "pre2016") {
@@ -376,15 +376,15 @@
     }
 
     const cards = [
-      { lbl: "Flights", val: flightsVal, sub: flightsSub },
-      { lbl: "Miles", val: milesVal, sub: milesSub },
-      { lbl: "Nights Away", val: nightsVal, sub: nightsSub },
-      { lbl: "Countries", val: countriesVal, sub: countriesSub },
-      { lbl: "Airports", val: airportsVal, sub: airportsSub },
-      { lbl: "Home Base", val: homesVal, sub: homesSub },
+      { lbl: "Flights", val: flightsVal, sub: flightsSub, tone: "tone-navy" },
+      { lbl: "Miles", val: milesVal, sub: milesSub, tone: "tone-ochre" },
+      { lbl: "Nights Away", val: nightsVal, sub: nightsSub, tone: "tone-terra" },
+      { lbl: "Countries", val: countriesVal, sub: countriesSub, tone: "tone-pine" },
+      { lbl: "Airports", val: airportsVal, sub: airportsSub, tone: "tone-navy" },
+      { lbl: "Home Bases", val: homesVal, sub: homesSub, tone: "" },
     ];
     $("#kpiStrip").innerHTML = cards.map(c => `
-      <div class="kpi-card">
+      <div class="kpi-card ${c.tone}">
         <div class="kpi-label">${c.lbl}</div>
         <div class="kpi-val">${c.val}</div>
         <div class="kpi-sub">${c.sub}</div>
@@ -406,16 +406,16 @@
 
     if (timelineMetric === "nights") {
       legend.innerHTML = `
-        <span class="legend-swatch"><i class="legend-box" style="background:#c46b46"></i>Trip Nights</span>
-        <span class="legend-swatch"><i class="legend-box" style="background:#cfa05e"></i>Between Homes</span>
-        <span class="legend-swatch"><i class="legend-line" style="background:#8cb2db"></i>Share Of Year (%)</span>
+        <span class="legend-swatch"><i class="legend-box" style="background:#c45835"></i>Trip Nights</span>
+        <span class="legend-swatch"><i class="legend-box" style="background:#c88d36"></i>Between Homes</span>
+        <span class="legend-swatch"><i class="legend-line" style="background:#2f6b5c"></i>Share Of Year (%)</span>
       `;
       const maxN = 180;
       for (let i = 0; i <= gridTicks; i++) {
         const v = Math.round((maxN / gridTicks) * i);
         const y = padT + plotH - (v / maxN) * plotH;
-        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(140,178,219,0.1)" stroke-dasharray="${i === 0 ? '' : '2,4'}" />`);
-        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#7c8fa8" font-size="10.5" font-family="Poppins">${v}</text>`);
+        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ddd0" stroke-dasharray="${i === 0 ? '' : '3,4'}" />`);
+        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6c7a8d" font-size="10.5" font-family="Poppins">${v}</text>`);
       }
       const linePts = [];
       DATA.yearly.forEach((d, idx) => {
@@ -430,42 +430,42 @@
 
         out.push(`<g class="tl-bar" data-year="${d.year}" style="cursor:pointer">`);
         if (isSel) {
-          out.push(`<rect x="${bx - 5}" y="${padT - 6}" width="${barW + 10}" height="${plotH + 12}" rx="6" fill="rgba(140,178,219,0.09)" stroke="rgba(140,178,219,0.35)" />`);
+          out.push(`<rect x="${bx - 5}" y="${padT - 6}" width="${barW + 10}" height="${plotH + 12}" rx="6" fill="rgba(47,107,92,0.08)" stroke="rgba(47,107,92,0.38)" />`);
         }
-        out.push(`<rect x="${bx}" y="${padT + plotH - tripH}" width="${barW}" height="${tripH}" rx="4" fill="#c46b46" opacity="${isSel || selectedYear === 'all' ? '0.92' : '0.52'}" />`);
+        out.push(`<rect x="${bx}" y="${padT + plotH - tripH}" width="${barW}" height="${tripH}" rx="4" fill="#c45835" opacity="${isSel || selectedYear === 'all' ? '0.94' : '0.45'}" />`);
         if (d.nomadNights > 0) {
-          out.push(`<rect x="${bx}" y="${yTop}" width="${barW}" height="${nomadH}" rx="3" fill="#cfa05e" opacity="${isSel || selectedYear === 'all' ? '0.95' : '0.55'}" />`);
+          out.push(`<rect x="${bx}" y="${yTop}" width="${barW}" height="${nomadH}" rx="3" fill="#c88d36" opacity="${isSel || selectedYear === 'all' ? '0.95' : '0.48'}" />`);
         }
-        const txtY = totH >= 32 ? (padT + plotH - 11) : (yTop - 16);
-        out.push(`<text x="${cx}" y="${txtY}" text-anchor="middle" fill="${totH >= 32 ? '#080f1c' : '#eef3fa'}" font-size="11" font-weight="600" font-family="Poppins">${d.awayNights}</text>`);
-        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#eef3fa' : '#7c8fa8'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
+        const txtY = totH >= 32 ? (padT + plotH - 10) : (yTop - 16);
+        out.push(`<text x="${cx}" y="${txtY}" text-anchor="middle" fill="${totH >= 32 ? '#ffffff' : '#172334'}" font-size="11" font-weight="600" font-family="Poppins">${d.awayNights}</text>`);
+        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#172334' : '#6c7a8d'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
         out.push(`</g>`);
         linePts.push([cx, padT + plotH - (d.pctAway / 48) * plotH, d.pctAway]);
       });
       [0, 24, 48].forEach(p => {
         const y = padT + plotH - (p / 48) * plotH;
-        out.push(`<text x="${W - padR + 8}" y="${y + 4}" fill="#8cb2db" font-size="10.5" font-family="Poppins">${p}%</text>`);
+        out.push(`<text x="${W - padR + 8}" y="${y + 4}" fill="#2f6b5c" font-size="10.5" font-weight="500" font-family="Poppins">${p}%</text>`);
       });
-      out.push(`<path d="${linePts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#8cb2db" stroke-width="2" pointer-events="none" />`);
+      out.push(`<path d="${linePts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#2f6b5c" stroke-width="2.1" pointer-events="none" />`);
       linePts.forEach(([x, y, pct]) => {
-        out.push(`<circle cx="${x}" cy="${y}" r="3.5" fill="#080f1c" stroke="#8cb2db" stroke-width="1.8" pointer-events="none" />`);
-        out.push(`<text x="${x}" y="${y - 9}" text-anchor="middle" fill="#b8cfe9" font-size="10" font-weight="500" font-family="Poppins" pointer-events="none">${pct.toFixed(0)}%</text>`);
+        out.push(`<circle cx="${x}" cy="${y}" r="3.6" fill="#fdfbf7" stroke="#2f6b5c" stroke-width="2" pointer-events="none" />`);
+        out.push(`<text x="${x}" y="${y - 9}" text-anchor="middle" fill="#235448" font-size="10.5" font-weight="600" font-family="Poppins" pointer-events="none">${pct.toFixed(0)}%</text>`);
       });
     } else if (timelineMetric === "flights") {
       legend.innerHTML = `
-        <span class="legend-swatch"><i class="legend-box" style="background:#4b719e"></i>Flights</span>
-        <span class="legend-swatch"><i class="legend-line" style="background:#cfa05e"></i>Miles</span>
+        <span class="legend-swatch"><i class="legend-box" style="background:#2d5278"></i>Flights</span>
+        <span class="legend-swatch"><i class="legend-line" style="background:#c45835"></i>Miles</span>
       `;
       const maxF = 84, maxM = 115000;
       for (let i = 0; i <= gridTicks; i++) {
         const v = Math.round((maxF / gridTicks) * i);
         const y = padT + plotH - (v / maxF) * plotH;
-        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(140,178,219,0.1)" stroke-dasharray="${i === 0 ? '' : '2,4'}" />`);
-        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#7c8fa8" font-size="10.5" font-family="Poppins">${v}</text>`);
+        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ddd0" stroke-dasharray="${i === 0 ? '' : '3,4'}" />`);
+        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6c7a8d" font-size="10.5" font-family="Poppins">${v}</text>`);
       }
       [0, 50, 100].forEach(k => {
         const y = padT + plotH - ((k * 1000) / maxM) * plotH;
-        out.push(`<text x="${W - padR + 8}" y="${y + 4}" fill="#cfa05e" font-size="10.5" font-family="Poppins">${k}k</text>`);
+        out.push(`<text x="${W - padR + 8}" y="${y + 4}" fill="#c45835" font-size="10.5" font-weight="500" font-family="Poppins">${k}k</text>`);
       });
       const linePts = [];
       DATA.yearly.forEach((d, idx) => {
@@ -475,46 +475,46 @@
         const bh = (d.flights / maxF) * plotH;
         const yTop = padT + plotH - bh;
         out.push(`<g class="tl-bar" data-year="${d.year}" style="cursor:pointer">`);
-        if (isSel) out.push(`<rect x="${bx - 5}" y="${padT - 6}" width="${barW + 10}" height="${plotH + 12}" rx="6" fill="rgba(140,178,219,0.09)" stroke="rgba(140,178,219,0.35)" />`);
-        out.push(`<rect x="${bx}" y="${yTop}" width="${barW}" height="${bh}" rx="4" fill="#4b719e" opacity="${isSel || selectedYear === 'all' ? '0.92' : '0.5'}" />`);
-        out.push(`<text x="${cx}" y="${padT + plotH - 11}" text-anchor="middle" fill="#eef3fa" font-size="11.5" font-weight="600" font-family="Poppins">${d.flights}</text>`);
-        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#eef3fa' : '#7c8fa8'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
+        if (isSel) out.push(`<rect x="${bx - 5}" y="${padT - 6}" width="${barW + 10}" height="${plotH + 12}" rx="6" fill="rgba(45,82,120,0.08)" stroke="rgba(45,82,120,0.38)" />`);
+        out.push(`<rect x="${bx}" y="${yTop}" width="${barW}" height="${bh}" rx="4" fill="#2d5278" opacity="${isSel || selectedYear === 'all' ? '0.92' : '0.45'}" />`);
+        out.push(`<text x="${cx}" y="${padT + plotH - 10}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600" font-family="Poppins">${d.flights}</text>`);
+        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#172334' : '#6c7a8d'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
         out.push(`</g>`);
         linePts.push([cx, padT + plotH - (d.miles / maxM) * plotH, Math.round(d.miles / 1000) + "k"]);
       });
-      out.push(`<path d="${linePts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#cfa05e" stroke-width="2.1" pointer-events="none" />`);
+      out.push(`<path d="${linePts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#c45835" stroke-width="2.2" pointer-events="none" />`);
       linePts.forEach(([x, y, lbl]) => {
-        out.push(`<circle cx="${x}" cy="${y}" r="3.8" fill="#080f1c" stroke="#cfa05e" stroke-width="1.9" pointer-events="none" />`);
-        out.push(`<text x="${x}" y="${y - 9}" text-anchor="middle" fill="#e6c894" font-size="10.5" font-weight="500" font-family="Poppins" pointer-events="none">${lbl}</text>`);
+        out.push(`<circle cx="${x}" cy="${y}" r="3.8" fill="#fdfbf7" stroke="#c45835" stroke-width="2" pointer-events="none" />`);
+        out.push(`<text x="${x}" y="${y - 9}" text-anchor="middle" fill="#a64322" font-size="10.5" font-weight="600" font-family="Poppins" pointer-events="none">${lbl}</text>`);
       });
     } else {
       legend.innerHTML = `
-        <span class="legend-swatch"><i class="legend-line" style="background:#8cb2db"></i>Cumulative Countries</span>
-        <span class="legend-swatch"><i class="legend-box" style="background:#c46b46"></i>Added That Year</span>
+        <span class="legend-swatch"><i class="legend-line" style="background:#2f6b5c"></i>Cumulative Countries</span>
+        <span class="legend-swatch"><i class="legend-box" style="background:#c45835"></i>Added That Year</span>
       `;
       const maxC = 148;
       for (let i = 0; i <= gridTicks; i++) {
         const v = Math.round((maxC / gridTicks) * i);
         const y = padT + plotH - (v / maxC) * plotH;
-        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(140,178,219,0.1)" stroke-dasharray="${i === 0 ? '' : '2,4'}" />`);
-        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#7c8fa8" font-size="10.5" font-family="Poppins">${v}</text>`);
+        out.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ddd0" stroke-dasharray="${i === 0 ? '' : '3,4'}" />`);
+        out.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6c7a8d" font-size="10.5" font-family="Poppins">${v}</text>`);
       }
       const areaPts = DATA.yearly.map((d, idx) => [padL + idx * step + step / 2, padT + plotH - (d.cumCountries / maxC) * plotH, d]);
       const poly = `M${areaPts[0][0]},${padT + plotH} ` + areaPts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ") + ` L${areaPts[areaPts.length - 1][0]},${padT + plotH} Z`;
-      out.push(`<path d="${poly}" fill="rgba(140,178,219,0.12)" />`);
-      out.push(`<path d="${areaPts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#8cb2db" stroke-width="2.2" />`);
+      out.push(`<path d="${poly}" fill="rgba(47,107,92,0.12)" />`);
+      out.push(`<path d="${areaPts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="#2f6b5c" stroke-width="2.3" />`);
       areaPts.forEach(([cx, cy, d]) => {
         const isSel = selectedYear === d.year;
         const newH = (d.newCountries / maxC) * plotH;
         out.push(`<g class="tl-bar" data-year="${d.year}" style="cursor:pointer">`);
         if (d.newCountries > 0) {
           const barTop = padT + plotH - newH;
-          out.push(`<rect x="${cx - 13}" y="${barTop}" width="26" height="${newH}" rx="3" fill="#c46b46" opacity="${isSel || selectedYear === 'all' ? '0.9' : '0.45'}" />`);
-          if (barTop - cy > 16) out.push(`<text x="${cx}" y="${barTop - 4}" text-anchor="middle" fill="#e0a68b" font-size="10" font-weight="500" font-family="Poppins">+${d.newCountries}</text>`);
+          out.push(`<rect x="${cx - 13}" y="${barTop}" width="26" height="${newH}" rx="3" fill="#c45835" opacity="${isSel || selectedYear === 'all' ? '0.9' : '0.45'}" />`);
+          if (barTop - cy > 16) out.push(`<text x="${cx}" y="${barTop - 4}" text-anchor="middle" fill="#a64322" font-size="10" font-weight="600" font-family="Poppins">+${d.newCountries}</text>`);
         }
-        out.push(`<circle cx="${cx}" cy="${cy}" r="${isSel ? 5 : 3.8}" fill="#080f1c" stroke="${isSel ? '#cfa05e' : '#8cb2db'}" stroke-width="2" />`);
-        out.push(`<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="#eef3fa" font-size="11.5" font-weight="500" font-family="Poppins">${d.cumCountries}</text>`);
-        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#eef3fa' : '#7c8fa8'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
+        out.push(`<circle cx="${cx}" cy="${cy}" r="${isSel ? 5 : 3.8}" fill="#fdfbf7" stroke="${isSel ? '#c88d36' : '#2f6b5c'}" stroke-width="2" />`);
+        out.push(`<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="#172334" font-size="11.5" font-weight="600" font-family="Poppins">${d.cumCountries}</text>`);
+        out.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isSel ? '#172334' : '#6c7a8d'}" font-size="11.5" font-weight="${isSel ? '600' : '400'}" font-family="Poppins">${d.year}</text>`);
         out.push(`</g>`);
       });
     }
@@ -538,6 +538,7 @@
     const endMs = Date.parse("2026-12-31T00:00:00Z");
     const spanMs = endMs - startMs;
     const ABBR = { "San Francisco": "SF", "Stanford": "Stanford", "Cambridge": "BOS", "Boston": "Boston", "New York": "NYC", "London": "LON", "Utah": "Utah" };
+    const ERA_COLORS = { Utah: "#355b84", "San Francisco": "#b88437", Stanford: "#2f6b5c", London: "#7a4f6d", Cambridge: "#9b5553", Boston: "#9b5553", "New York": "#296573" };
     const segs = [];
     for (const era of DATA.homes) {
       const s = Math.max(startMs, Date.parse(era.start + "T00:00:00Z"));
@@ -546,7 +547,8 @@
       const pct = ((e - s) / spanMs) * 100;
       const days = Math.round((e - s) / 86400000) + 1;
       const label = era.nomad ? "" : (pct > 6.4 ? era.short : (pct > 3.5 ? (ABBR[era.short] || "") : ""));
-      segs.push(`<div class="home-seg ${era.nomad ? 'nomad' : ''}" style="width:${pct.toFixed(3)}%;${era.nomad ? '' : 'background:' + era.color}" data-era="${era.id}" data-days="${days}">${label}</div>`);
+      const col = ERA_COLORS[era.short] || era.color;
+      segs.push(`<div class="home-seg ${era.nomad ? 'nomad' : ''}" style="width:${pct.toFixed(3)}%;${era.nomad ? '' : 'background:' + col}" data-era="${era.id}" data-days="${days}">${label}</div>`);
     }
     $("#homesRibbon").innerHTML = segs.join("");
     const eraById = new Map(DATA.homes.map(e => [e.id, e]));
@@ -562,16 +564,16 @@
     });
     $("#homesScale").innerHTML = YEARS.map(y => `<span>${y}</span>`).join("");
     const legendEntries = [
-      { name: "Utah", color: "#3b5d82" },
-      { name: "San Francisco", color: "#7f6948" },
-      { name: "Stanford", color: "#3d6b64" },
-      { name: "London", color: "#5c547d" },
-      { name: "Cambridge & Boston", color: "#6e4c63" },
-      { name: "New York", color: "#3f6d7d" },
+      { name: "Utah", color: "#355b84" },
+      { name: "San Francisco", color: "#b88437" },
+      { name: "Stanford", color: "#2f6b5c" },
+      { name: "London", color: "#7a4f6d" },
+      { name: "Cambridge & Boston", color: "#9b5553" },
+      { name: "New York", color: "#296573" },
       { name: "Between Homes", striped: true },
     ];
     $("#homesLegend").innerHTML = legendEntries.map(l => `
-      <span class="legend-swatch"><i class="legend-box" style="${l.striped ? 'background:repeating-linear-gradient(-45deg,#9b563b,#9b563b 3px,#6b3824 3px,#6b3824 6px)' : 'background:' + l.color}"></i>${l.name}</span>
+      <span class="legend-swatch"><i class="legend-box" style="${l.striped ? 'background:repeating-linear-gradient(-45deg,#c45835,#c45835 3px,#9c4223 3px,#9c4223 6px)' : 'background:' + l.color}"></i>${l.name}</span>
     `).join("");
   }
 
@@ -586,7 +588,6 @@
     $("#hmStatsRow").innerHTML = `
       <span><strong>${ys.awayNights}</strong> away (${ys.pctAway}%)</span>
       <span><strong>${ys.homeNights}</strong> home</span>
-      <span><strong>${ys.flights}</strong> flights · <strong>${fmt(ys.miles)}</strong> mi</span>
       <span>Home: <strong>${ys.homeBases.join(" & ")}</strong></span>
     `;
     $("#hmPrecisionBadge").textContent = heatmapYear === 2026 ? "Daily log (2026)" : "Flights + residence log";
@@ -617,7 +618,7 @@
 
   function renderBars() {
     const list = $("#barList");
-    let items = [], unit = "", steel = false;
+    let items = [], unit = "", tone = "";
 
     if (barMode === "dests") {
       items = (typeof selectedYear === "number" ? YEARLY_MAP.get(selectedYear).topDests : DATA.topAllTimeDests)
@@ -626,11 +627,11 @@
     } else if (barMode === "airports") {
       items = DATA.topAirports.map(a => ({ name: a.city, sub: a.code, val: a.count, code: a.code }));
       unit = " legs";
-      steel = true;
+      tone = "pine";
     } else {
       items = DATA.topRoutes.map(r => ({ name: `${r.from} - ${r.to}`, sub: r.label, val: r.count, route: r }));
       unit = " legs";
-      steel = true;
+      tone = "slate";
     }
 
     $("#barCount").textContent = `${items.length} total`;
@@ -638,7 +639,7 @@
     list.innerHTML = items.map((it, idx) => `
       <div class="bar-item" data-idx="${idx}">
         <div class="bar-name" title="${it.name}">${it.name}${it.sub ? `<small>${it.sub}</small>` : ""}</div>
-        <div class="bar-track"><div class="bar-fill ${steel ? 'steel' : ''}" style="width:${(it.val / maxVal) * 100}%"></div></div>
+        <div class="bar-track"><div class="bar-fill ${tone}" style="width:${(it.val / maxVal) * 100}%"></div></div>
         <div class="bar-val">${it.val}${unit}</div>
       </div>
     `).join("");
@@ -694,7 +695,6 @@
     $("#milestonesRow").innerHTML = [
       { n: "50 / 50", l: "U.S. States" },
       { n: `${t.nationalParks} / 63`, l: "Nat'l Parks" },
-      { n: `${t.earthLaps}x`, l: "Earth Laps" },
       { n: String(t.scubaDives), l: "SCUBA Dives" },
     ].map(m => `<div class="milestone-tile"><div class="milestone-num">${m.n}</div><div class="milestone-lbl">${m.l}</div></div>`).join("");
   }
@@ -767,8 +767,13 @@
     $("#rangeModeToggle").style.pointerEvents = showToggle ? "auto" : "none";
 
     const view = getFilteredData();
-    $("#globeStatusTitle").textContent = view.scopeTitle;
-    $("#globeStatusSub").textContent = view.scopeSub;
+    const ticker = $("#playTicker");
+    if (playHeadMs !== null) {
+      ticker.textContent = view.scopeTitle;
+      ticker.classList.add("show");
+    } else {
+      ticker.classList.remove("show");
+    }
 
     globe.setState({
       visitedSet: view.visitedSet,
