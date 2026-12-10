@@ -2,7 +2,7 @@
 
 (async function () {
   const [dataRes, worldRes] = await Promise.all([
-    fetch("assets/atlas-data.json?v=4"),
+    fetch("assets/atlas-data.json?v=7"),
     fetch("assets/world.json"),
   ]);
   const DATA = await dataRes.json();
@@ -574,7 +574,8 @@
       const days = Math.round((e - s) / 86400000) + 1;
       const label = era.nomad ? "" : (pct > 6.4 ? era.short : (pct > 3.5 ? (ABBR[era.short] || "") : ""));
       const col = ERA_COLORS[era.short] || era.color;
-      segs.push(`<div class="home-seg ${era.nomad ? 'nomad' : ''}" style="width:${pct.toFixed(3)}%;${era.nomad ? '' : 'background:' + col}" data-era="${era.id}" data-days="${days}">${label}</div>`);
+      const narrowCls = pct < 12 ? " narrow" : "";
+      segs.push(`<div class="home-seg ${era.nomad ? 'nomad' : ''}${narrowCls}" style="width:${pct.toFixed(3)}%;${era.nomad ? '' : 'background:' + col}" data-era="${era.id}" data-days="${days}">${label}</div>`);
     }
     $("#homesRibbon").innerHTML = segs.join("");
     const eraById = new Map(DATA.homes.map(e => [e.id, e]));

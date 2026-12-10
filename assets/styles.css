@@ -388,4 +388,5 @@ a { color: var(--accent-primary); text-underline-offset: 3px; }
   .bar-item { grid-template-columns: 128px 1fr 62px; gap: 8px; }
   .country-grid { grid-template-columns: 1fr; }
   .search-input { width: 100%; }
+  .home-seg.narrow { font-size: 0; }
 }
