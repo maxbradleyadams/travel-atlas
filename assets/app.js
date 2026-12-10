@@ -2,7 +2,7 @@
 
 (async function () {
   const [dataRes, worldRes] = await Promise.all([
-    fetch("assets/atlas-data.json"),
+    fetch("assets/atlas-data.json?v=4"),
     fetch("assets/world.json"),
   ]);
   const DATA = await dataRes.json();
@@ -147,7 +147,7 @@
   const globe = new CelestialGlobe($("#globeStage"), WORLD.features, {
     onSpinChange: isSpin => {
       $("#btnSpin").classList.toggle("active", isSpin);
-      $("#btnSpin").textContent = isSpin ? "Pause Spin" : "Spin";
+      $("#btnSpin").textContent = isSpin ? "Pause" : "Spin";
     },
     onHover: (hit, x, y) => {
       if (!hit) { globeTip.classList.remove("show"); return; }
@@ -720,17 +720,17 @@
 
     $("#countryCountBadge").textContent = `${list.length} of ${DATA.countries.length}`;
     $("#countryGrid").innerHTML = list.map(c => {
-      const advCls = c.adv ? `adv-${c.adv}` : "adv-r";
-      const advLbl = c.adv ? `L${c.adv}` : (c.advReg ? "Reg" : "--");
-      const advTitle = c.adv ? ADV_TEXT[c.adv] : (c.advReg ? "Varies by region" : "No advisory");
+      const lvlCls = c.adv ? `lvl-${c.adv}` : (c.id === "USA" ? "lvl-home" : "lvl-reg");
+      const lvlLbl = c.adv ? `L${c.adv}` : (c.id === "USA" ? "Home" : (c.advReg ? "Reg" : "--"));
+      const lvlTitle = c.adv ? ADV_TEXT[c.adv] : (c.id === "USA" ? "Home country" : (c.advReg ? "Varies by region" : "No level"));
       const meta = c.visited ? c.first : "To Visit";
       return `
-        <button class="country-chip ${c.visited ? '' : 'unvisited'}" data-cid="${c.id}" title="${c.name} · ${advTitle}">
+        <button class="country-chip ${c.visited ? '' : 'unvisited'}" data-cid="${c.id}" title="${c.name} · ${lvlTitle}">
           <span class="country-chip-left">
             <span class="country-chip-name">${c.name}</span>
             <span class="country-chip-meta">${meta}</span>
           </span>
-          <span class="adv-badge ${advCls}">${advLbl}</span>
+          <span class="level-pill ${lvlCls}">${lvlLbl}</span>
         </button>
       `;
     }).join("");
@@ -853,7 +853,7 @@
     $("#btnPlayTimeline").classList.add("playing");
     globe.setSpinning(true);
     $("#btnSpin").classList.add("active");
-    $("#btnSpin").textContent = "Pause Spin";
+    $("#btnSpin").textContent = "Pause";
     playRaf = requestAnimationFrame(stepPlay);
   });
 
@@ -904,7 +904,7 @@
     const next = !globe.spinning;
     globe.setSpinning(next);
     $("#btnSpin").classList.toggle("active", next);
-    $("#btnSpin").textContent = next ? "Pause Spin" : "Spin";
+    $("#btnSpin").textContent = next ? "Pause" : "Spin";
   });
 
   $("#btnZoomIn").addEventListener("click", () => globe.zoom(1.24));
@@ -953,7 +953,7 @@
     });
   });
 
-  $("#advFilter").addEventListener("change", ev => { advFilter = ev.target.value; renderCountries(); });
+  $("#levelFilter").addEventListener("change", ev => { advFilter = ev.target.value; renderCountries(); });
   $("#regionFilter").addEventListener("change", ev => { regionFilter = ev.target.value; renderCountries(); });
   $("#countrySearch").addEventListener("input", ev => { countryQuery = ev.target.value; renderCountries(); });
 

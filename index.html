@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Max Adams -- Travel Atlas</title>
-  <meta name="description" content="Max Adams travel atlas: 486 flights, 734,067 miles, 132 visited countries, 69 to visit, and 11 years of nights away." />
-  <meta property="og:title" content="Max Adams -- Travel Atlas" />
+  <title>Awayward Travel Atlas</title>
+  <meta name="description" content="Awayward Travel Atlas: 486 flights, 734,067 miles, 132 visited countries, 69 to visit, and 11 years of nights away." />
+  <meta property="og:title" content="Awayward Travel Atlas" />
   <meta property="og:description" content="486 flights, 734,067 miles, 132 countries, and 988 nights away (2005--2026)." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#f5f1e8" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c3554' stroke='%23e8dfd0' stroke-width='2'/%3E%3Cpath d='M10 38 Q30 14 54 26' fill='none' stroke='%23c45835' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <h1 class="site-title">Max Adams · Travel Atlas</h1>
+      <h1 class="site-title">Awayward Travel Atlas</h1>
       <span class="site-span">2005--2026</span>
     </div>
   </header>
@@ -33,7 +33,7 @@
             <div class="hud-group" role="group" aria-label="Globe View">
               <button id="btnSat" class="pill-btn active" type="button">Satellite</button>
               <button id="btnMap" class="pill-btn" type="button">Map</button>
-              <button id="btnSpin" class="pill-btn active" type="button">Pause Spin</button>
+              <button id="btnSpin" class="pill-btn active" type="button">Pause</button>
             </div>
             <div class="hud-group" role="group" aria-label="Layers">
               <button id="btnLayerArcs" class="pill-btn active" type="button">
@@ -198,8 +198,8 @@
             <button class="seg-tab" data-vfilter="unvisited" type="button">To Visit (69)</button>
           </div>
           <div class="atlas-filters">
-            <select id="advFilter" class="filter-select" aria-label="Travel Advisory">
-              <option value="all">All Advisories</option>
+            <select id="levelFilter" class="filter-select" aria-label="Travel Level">
+              <option value="all">All Levels</option>
               <option value="1">Level 1 · Normal</option>
               <option value="2">Level 2 · Caution</option>
               <option value="3">Level 3 · Reconsider</option>
@@ -217,12 +217,12 @@
           </div>
         </div>
         <div id="countryGrid" class="country-grid"></div>
-        <div class="adv-legend">
-          <span>U.S. State Dept Advisories:</span>
-          <span><strong style="color:var(--adv-1-fg)">L1</strong> Normal</span>
-          <span><strong style="color:var(--adv-2-fg)">L2</strong> Caution</span>
-          <span><strong style="color:var(--adv-3-fg)">L3</strong> Reconsider</span>
-          <span><strong style="color:var(--adv-4-fg)">L4</strong> Do Not Travel</span>
+        <div class="level-legend">
+          <span>U.S. State Dept Levels:</span>
+          <span><strong style="color:var(--lvl-1-fg)">L1</strong> Normal</span>
+          <span><strong style="color:var(--lvl-2-fg)">L2</strong> Caution</span>
+          <span><strong style="color:var(--lvl-3-fg)">L3</strong> Reconsider</span>
+          <span><strong style="color:var(--lvl-4-fg)">L4</strong> Do Not Travel</span>
           <span>Dashed = To Visit</span>
         </div>
       </div>
@@ -240,7 +240,7 @@
 
   <script src="assets/d3-array.js"></script>
   <script src="assets/d3-geo.js"></script>
-  <script src="assets/globe.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/globe.js?v=4"></script>
+  <script src="assets/app.js?v=4"></script>
 </body>
 </html>

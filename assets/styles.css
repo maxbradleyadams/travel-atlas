@@ -51,18 +51,18 @@
   --home-cell: #e5dfd2;
 
   /* State Dept Advisory tones on warm paper */
-  --adv-1-fg: #265c4b;
-  --adv-1-bg: #e3f0ea;
-  --adv-1-bd: #b8d8ca;
-  --adv-2-fg: #875e15;
-  --adv-2-bg: #f6ecd5;
-  --adv-2-bd: #e2cc97;
-  --adv-3-fg: #9c4620;
-  --adv-3-bg: #f7e3d8;
-  --adv-3-bd: #e4baa5;
-  --adv-4-fg: #94262e;
-  --adv-4-bg: #f7dce0;
-  --adv-4-bd: #e5b3ba;
+  --lvl-1-fg: #265c4b;
+  --lvl-1-bg: #e3f0ea;
+  --lvl-1-bd: #b8d8ca;
+  --lvl-2-fg: #875e15;
+  --lvl-2-bg: #f6ecd5;
+  --lvl-2-bd: #e2cc97;
+  --lvl-3-fg: #9c4620;
+  --lvl-3-bg: #f7e3d8;
+  --lvl-3-bd: #e4baa5;
+  --lvl-4-fg: #94262e;
+  --lvl-4-bg: #f7dce0;
+  --lvl-4-bd: #e5b3ba;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -173,6 +173,7 @@ a {
   z-index: 10;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
   pointer-events: none;
 }
@@ -1056,23 +1057,24 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.adv-badge {
-  font-size: 10px;
+.level-pill {
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
   border: 1px solid transparent;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.adv-1 { color: var(--adv-1-fg); border-color: var(--adv-1-bd); background: var(--adv-1-bg); }
-.adv-2 { color: var(--adv-2-fg); border-color: var(--adv-2-bd); background: var(--adv-2-bg); }
-.adv-3 { color: var(--adv-3-fg); border-color: var(--adv-3-bd); background: var(--adv-3-bg); }
-.adv-4 { color: var(--adv-4-fg); border-color: var(--adv-4-bd); background: var(--adv-4-bg); }
-.adv-r { color: var(--muted); border-color: var(--border); background: var(--paper); }
+.lvl-1 { color: var(--lvl-1-fg); border-color: var(--lvl-1-bd); background: var(--lvl-1-bg); }
+.lvl-2 { color: var(--lvl-2-fg); border-color: var(--lvl-2-bd); background: var(--lvl-2-bg); }
+.lvl-3 { color: var(--lvl-3-fg); border-color: var(--lvl-3-bd); background: var(--lvl-3-bg); }
+.lvl-4 { color: var(--lvl-4-fg); border-color: var(--lvl-4-bd); background: var(--lvl-4-bg); }
+.lvl-reg { color: var(--ink-soft); border-color: var(--border-strong); background: var(--card-soft); }
+.lvl-home { color: var(--navy); border-color: #bccbe0; background: #e5edf7; }
 
-.adv-legend {
+.level-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
