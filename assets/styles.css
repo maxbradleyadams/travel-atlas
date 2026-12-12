@@ -336,7 +336,19 @@ a { color: var(--accent-primary); text-underline-offset: 3px; }
 /* World Footprint */
 .atlas-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .atlas-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.filter-select, .search-input { background: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 11px; color: var(--ink); font-size: 12px; outline: none; }
+.filter-select, .search-input { background-color: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 12px; color: var(--ink); font-size: 12px; line-height: 1.35; outline: none; }
+.filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 7px 34px 7px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%23414957' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+  max-width: 100%;
+}
 .filter-select:focus, .search-input:focus { border-color: var(--accent-primary); }
 .search-input { width: 210px; max-width: 100%; }
 .search-input::placeholder { color: var(--muted); }
@@ -387,6 +399,8 @@ a { color: var(--accent-primary); text-underline-offset: 3px; }
   .panel { padding: 15px 14px; }
   .bar-item { grid-template-columns: 128px 1fr 62px; gap: 8px; }
   .country-grid { grid-template-columns: 1fr; }
-  .search-input { width: 100%; }
+  .atlas-filters { width: 100%; }
+  .filter-select { padding: 8px 36px 8px 12px; background-position: right 12px center; }
+  .search-input { width: 100%; padding: 8px 12px; }
   .home-seg.narrow { font-size: 0; }
 }
